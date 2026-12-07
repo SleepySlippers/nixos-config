@@ -45,8 +45,12 @@
     LC_TIME = "ru_RU.UTF-8";
   };
 
-  security.polkit.enable = true; # for sway
-  security.wrappers.pkexec.enable = false;
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-cuda;
+  };
+  # security.polkit.enable = true; # for sway
+  # security.wrappers.pkexec.enable = false;
   services.udisks2.enable = true;
   # programs.sway = {
   #   enable = true;
@@ -185,6 +189,7 @@
     package = pkgs.wireshark;
     dumpcap.enable = true;
   };
+  programs.steam.enable = true;
   programs.amnezia-vpn.enable = true;
   programs.amnezia-vpn.package = pkgs.amnezia-vpn.overrideAttrs (oldAttrs: {
     preConfigure =

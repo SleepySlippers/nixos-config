@@ -3,7 +3,7 @@
 
   inputs = {
     # NixOS official package source, using the nixos-unstable branch here
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     stable-nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11"; # Java21: stable
     # home-manager, used for managing user configuration
     home-manager = {

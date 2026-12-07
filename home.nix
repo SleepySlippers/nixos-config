@@ -235,7 +235,7 @@ inputs: { config, pkgs, ... }:
     pciutils # lspci
     usbutils # lsusb
 
-    steam
+    steam-run
     telegram-desktop
     sct
 
