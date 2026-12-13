@@ -1,0 +1,25 @@
+[mgr]
+ratio          = [ 2, 3, 6 ]
+sort_by        = "mtime"
+sort_sensitive = false
+sort_reverse 	 = false
+sort_dir_first = true
+sort_translit  = false
+sort_fallback  = "alphabetical"
+linemode       = "mtime"
+show_hidden    = true
+show_symlink   = true
+scrolloff      = 5
+mouse_events   = [ "click", "scroll", "drag" ]
+
+[preview]
+wrap            = "yes"
+tab_size        = 2
+max_width       = 600
+max_height      = 900
+cache_dir       = ""
+image_delay     = 30
+image_filter    = "catmull-rom"
+image_quality   = 75
+ueberzug_scale  = 1
+ueberzug_offset = [ 0, 0, 0, 0 ]

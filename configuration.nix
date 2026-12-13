@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, desktopEnv ? "xfce", ... }:
+{ lib, config, pkgs, desktopEnv ? "xfce", ... }:
 
 {
   imports =
@@ -181,6 +181,14 @@
     ];
   };
 
+  programs.yazi = {
+    enable = true;
+    plugins = {
+      inherit (pkgs.yaziPlugins) mount;
+    };
+    settings.yazi = lib.importTOML ./dot-config/yazi/yazi.toml;
+    settings.keymap = lib.importTOML ./dot-config/yazi/keymap.toml;
+  };
   # Install firefox.
   programs.firefox.enable = true;
   # programs.java.enable = true;
@@ -226,7 +234,6 @@
     git
     fd
     ripgrep
-    yazi
     neovim
     lazygit
     kitty
