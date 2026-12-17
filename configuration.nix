@@ -93,7 +93,13 @@
   };
 
   services.speechd.enable = false;
-  boot.kernelParams = [ "nvidia-drm.modeset=1" ];
+  boot.plymouth = {
+    enable = true;
+    theme = "bgrt";
+    logo = "${pkgs.nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png";
+    font = "${pkgs.nerd-fonts.hack}/share/fonts/truetype/NerdFonts/Hack/HackNerdFont-Regular.ttf";
+  };
+  boot.kernelParams = [ "nvidia-drm.modeset=1" "quite" "splash" ];
   services.xserver.videoDrivers = [ "nvidia" ]; # for wayland it is need too
 	hardware.nvidia = {
 
