@@ -15,9 +15,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia/cachix";
     };
+  };
+
+  nixConfig = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
   };
 
   outputs = inputs@{ nixpkgs, stable-nixpkgs, home-manager, ... }:
@@ -44,7 +48,7 @@
             home-manager.useUserPackages = true;
 
             # TODO replace ryan with your own username
-            home-manager.users.sen = (import ./home.nix  inputs) ;
+            home-manager.users.bob = (import ./home.nix  inputs) ;
 
             # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
           }

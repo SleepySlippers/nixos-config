@@ -14,8 +14,22 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/3f2c3f1d-c92a-4fdf-9b78-a819e6392e91";
-      fsType = "ext4";
+    { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
+      fsType = "btrfs";
+    };
+
+  boot.initrd.luks.devices."luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7".device = "/dev/disk/by-uuid/afa88327-f61f-4fe8-9a03-bfb426bbdff7";
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
     };
 
   fileSystems."/boot" =

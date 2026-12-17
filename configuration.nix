@@ -45,10 +45,10 @@
     LC_TIME = "ru_RU.UTF-8";
   };
 
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-cuda;
-  };
+  # services.ollama = {
+  #   enable = true;
+  #   package = pkgs.ollama-cuda;
+  # };
   # security.polkit.enable = true; # for sway
   # security.wrappers.pkexec.enable = false;
   services.udisks2.enable = true;
@@ -162,9 +162,9 @@
   # services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.sen = {
+  users.users.bob = {
     isNormalUser = true;
-    description = "sen";
+    description = "bob";
     extraGroups = [ "networkmanager" "wheel" "video" "syncthing" "wireshark" ];
     packages = with pkgs; [
     #  thunderbird
@@ -190,7 +190,7 @@
     settings.keymap = lib.importTOML ./dot-config/yazi/keymap.toml;
   };
   # Install firefox.
-  programs.firefox.enable = true;
+  # programs.firefox.enable = true;
   # programs.java.enable = true;
   programs.wireshark = {
     enable = true;
@@ -297,6 +297,6 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "24.11"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
