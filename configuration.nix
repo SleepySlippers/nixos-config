@@ -191,9 +191,13 @@
     enable = true;
     plugins = {
       inherit (pkgs.yaziPlugins) mount;
+      inherit (pkgs.yaziPlugins) gvfs;
     };
     settings.yazi = lib.importTOML ./dot-config/yazi/yazi.toml;
     settings.keymap = lib.importTOML ./dot-config/yazi/keymap.toml;
+    # initLua = ''
+    #   require("gvfs"):setup {}
+    # '';
   };
   # Install firefox.
   # programs.firefox.enable = true;
@@ -268,6 +272,8 @@
 
     gamescope
     gnome-disk-utility
+    btdu
+    compsize
 
     nix-tree
 

@@ -399,6 +399,8 @@ inputs: { config, pkgs, lib, ... }:
     python3
 
     fuzzel
+
+    zbar
   ];
 
   fonts.fontconfig.enable = true;
@@ -487,6 +489,7 @@ inputs: { config, pkgs, lib, ... }:
       y = "yy";
       n = "nvim";
       laz = "lazygit";
+      qrscan = "zbarcam";
     };
   };
 
