@@ -1,0 +1,213 @@
+[accessibility]
+font_scale = 1.1500000096857548
+
+[bar]
+density = "compact"
+order = [ "widgets" ]
+position = "top"
+showCapsule = false
+
+    [bar.widgets]
+    background_opacity = 0.7499999832361937
+    center = [ "date", "clock" ]
+    end = [
+        "clipboard",
+        "network",
+        "tray",
+        "notifications",
+        "bluetooth",
+        "volume",
+        "input_volume",
+        "brightness",
+        "battery",
+        "control-center",
+        "session"
+    ]
+    margin_ends = "0%"
+    start = [
+        "launcher",
+        "wallpaper",
+        "workspaces",
+        "color_picker",
+        "screenshot",
+        "spacer_2",
+        "power_profile",
+        "caffeine",
+        "spacer_2",
+        "group:g1",
+        "spacer_2",
+        "spacer_2"
+    ]
+    widget_spacing = 8
+
+        [[bar.widgets.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface"
+        foreground = "primary"
+        id = "g1"
+        members = [ "sysmon", "cpu", "ram", "temp" ]
+        opacity = 0.25
+        padding = 11.0
+        widget_spacing = 25
+
+        [[bar.widgets.left]]
+        hideUnoccupied = false
+        id = "Workspace"
+        labelMode = "none"
+
+        [[bar.widgets.right]]
+        id = "SystemMonitor"
+
+        [[bar.widgets.right]]
+        id = "Spacer"
+
+        [[bar.widgets.right]]
+        id = "Network"
+
+        [[bar.widgets.right]]
+        id = "Bluetooth"
+
+        [[bar.widgets.right]]
+        id = "KeyboardLayout"
+
+        [[bar.widgets.right]]
+        id = "Brightness"
+
+        [[bar.widgets.right]]
+        id = "Microphone"
+
+        [[bar.widgets.right]]
+        alwaysShowPercentage = true
+        id = "Battery"
+        warningThreshold = 30
+
+        [[bar.widgets.right]]
+        id = "ControlCenter"
+        useDistroLogo = true
+
+[colorSchemes]
+predefinedScheme = "Monochrome"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 32
+    major_interval = 4
+    visible = false
+
+    [desktop_widgets.widget]
+
+[general]
+avatarImage = "~/Pictures/wall/main-wall.jpg"
+radiusRatio = 0.2
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 60.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 70.0
+
+[location]
+monthBeforeDay = false
+name = "Moscow, Russia"
+
+[lockscreen]
+transition_duration = 400
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+force = true
+temperature_day = 3600
+
+[shell]
+clipboard_enabled = false
+font_family = "JetBrains Mono ExtraBold"
+niri_overview_type_to_launch_enabled = true
+screen_time_enabled = true
+
+    [shell.animation]
+    speed = 2.0000000298023224
+
+    [shell.screen_corners]
+    enabled = true
+
+[theme]
+builtin = "Noctalia"
+source = "builtin"
+wallpaper_scheme = "faithful"
+
+    [theme.templates]
+    builtin_ids = [ "kitty", "niri" ]
+
+[wallpaper]
+directory = "~/Pictures/wall"
+
+    [wallpaper.default]
+    path = "~/Pictures/wall/main-wall.jpg"
+
+
+[widget.cpu]
+capsule = true
+
+[widget.spacer_2]
+expand = true
+type = "spacer"
+
+[widget.sysmon]
+stat = "disk_used_pct"

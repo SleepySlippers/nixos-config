@@ -163,78 +163,7 @@ inputs: { config, pkgs, lib, ... }:
   # configure options
   programs.noctalia = {
     enable = true;
-    settings = {
-      # configure noctalia here
-      bar = {
-        density = "compact";
-        position = "top";
-        showCapsule = false;
-        widgets = {
-          left = [
-            {
-              hideUnoccupied = false;
-              id = "Workspace";
-              labelMode = "none";
-            }
-          ];
-          center = [
-            {
-              alwaysShowPercentage = true;
-              id = "Battery";
-              warningThreshold = 30;
-            }
-            {
-              formatHorizontal = "HH:mm";
-              formatVertical = "HH mm";
-              id = "Clock";
-              useMonospacedFont = true;
-              usePrimaryColor = true;
-            }
-          ];
-          right = [
-            {
-              id = "SystemMonitor";
-            }
-            {
-              id = "Spacer";
-            }
-            {
-              id = "Network";
-            }
-            {
-              id = "Bluetooth";
-            }
-            {
-              id = "KeyboardLayout";
-            }
-            {
-              id = "Brightness";
-            }
-            {
-              id = "Microphone";
-            }
-            {
-              alwaysShowPercentage = true;
-              id = "Battery";
-              warningThreshold = 30;
-            }
-            {
-              id = "ControlCenter";
-              useDistroLogo = true;
-            }
-          ];
-        };
-      };
-      colorSchemes.predefinedScheme = "Monochrome";
-      general = {
-        avatarImage = "/home/bob/Downloads/11093979.jpg";
-        radiusRatio = 0.2;
-      };
-      location = {
-        monthBeforeDay = false;
-        name = "Moscow, Russia";
-      };
-    };
+    settings = ./dot-config/noctalia/config.toml;
   };
 
   # link the configuration file in current directory to the specified location in home directory
