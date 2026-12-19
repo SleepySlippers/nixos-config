@@ -119,7 +119,7 @@ layout {
     // - "always", the focused column will always be centered.
     // - "on-overflow", focusing a column will center it if it doesn't fit
     //   together with the previously focused column.
-    center-focused-column "never"
+    center-focused-column "on-overflow"
 
     // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
     preset-column-widths {
@@ -268,7 +268,7 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "waybar"
+spawn-at-startup "noctalia"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -288,7 +288,7 @@ hotkey-overlay {
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot_from_%Y-%m-%d %H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -329,7 +329,7 @@ window-rule {
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
 
@@ -341,7 +341,7 @@ window-rule {
 
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
@@ -364,7 +364,39 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"  "-c" "161412" "--ring-color" "e0af68" "--inside-color" "24201e" "--text-color" "f2ecde" "--key-hl-color" "ff9e64" "--line-color" "00000000"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" {
+        spawn "swaylock" "--show-keyboard-layout" "--indicator-idle-visible" "--indicator-x-position" "760" "--indicator-y-position" "200" \
+            "--bs-hl-color"             "f5e0dc" \
+            "--caps-lock-bs-hl-color"   "f5e0dc" \
+            "--ring-clear-color"        "f5e0dc" \
+            "--text-clear-color"        "f5e0dc" \
+            "--color"                   "3D1773" \
+            "--inside-color"            "3D1773" \
+            "--inside-clear-color"      "3D1773" \
+            "--inside-caps-lock-color"  "3D1773" \
+            "--inside-ver-color"        "3D1773" \
+            "--inside-wrong-color"      "3D1773" \
+            "--key-hl-color"            "29D9D9" \
+            "--caps-lock-key-hl-color"  "29D9D9" \
+            "--layout-text-color"       "7326BF" \
+            "--text-color"              "7326BF" \
+            "--ring-color"              "270F59" \
+            "--text-caps-lock-color"    "fab387" \
+            "--ring-caps-lock-color"    "fab387" \
+            "--ring-ver-color"          "89b4fa" \
+            "--text-ver-color"          "89b4fa" \
+            "--ring-wrong-color"        "eba0ac" \
+            "--text-wrong-color"        "eba0ac" \
+            "--separator-color"       "00000000" \
+            "--line-color"            "00000000" \
+            "--line-clear-color"      "00000000" \
+            "--line-caps-lock-color"  "00000000" \
+            "--line-ver-color"        "00000000" \
+            "--line-wrong-color"      "00000000" \
+            "--layout-bg-color"       "00000000" \
+            "--layout-border-color"   "00000000" \
+            "--image" "~/Pictures/lock/main-lock.jpg";
+    }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

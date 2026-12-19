@@ -251,6 +251,7 @@
     dysk
     gdu
     zellij
+    exiftool
 
     sshuttle
     keepassxc
