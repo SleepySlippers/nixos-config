@@ -277,6 +277,7 @@
     compsize
 
     nix-tree
+    nixd
 
     nvtopPackages.full
   ];
