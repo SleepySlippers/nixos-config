@@ -387,6 +387,16 @@ inputs: { config, pkgs, lib, ... }:
         cp ${./dot-config/niri/config.kdl} $out
       '';
 
+  xdg.configFile."zellij/config.kdl".source =
+    pkgs.runCommand "zellij-config-checked"
+      {
+        nativeBuildInputs = [ pkgs.zellij ];
+      }
+      ''
+        zellij --config ${./dot-config/zellij/config.kdl} setup --check
+        cp ${./dot-config/zellij/config.kdl} $out
+      '';
+
   xdg.configFile."nvim".source = ./dot-config/nvim;
 
 

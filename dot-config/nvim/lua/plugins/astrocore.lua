@@ -45,7 +45,16 @@ return {
         spell = false, -- sets vim.opt.spell
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = true, -- sets vim.opt.wrap sdfsdfjhjdshfkhdskjhfkjdhskjfhkdshkjfhkjdshfsdfsdfsdfsdfdsfdsfsdfsdfsdfsdfsdfdsfdsfdsfsdfsdfdsfdsfsdfdsfdsfdsfdsfdsfdsfsdasdfasdfasdfsadfasdfsadfsadfdsafsadfsadfsadfsafdsafasdfasdfasdfsafsadfs
+        list = true,
+        -- High-visibility characters: uses a distinct arrow for tabs and a block/heavy dot for spaces
+        listchars = "tab:»—,trail:▲,nbsp:▒",
+        shada = "!,'10000,<50,s50,h",
         scrolloff = 16,
+        sidescrolloff = 16,
+        expandtab = true,
+        tabstop = 4,
+        shiftwidth = 4,
+        softtabstop = 4,
         showbreak = "↳ ",
       },
       g = { -- vim.g.<key>
