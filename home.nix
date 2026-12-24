@@ -1,4 +1,4 @@
-inputs: { config, pkgs, lib, ... }:
+{ inputs, config, pkgs, lib, ... }:
 
 {
   # TODO please change the username & home directory to your own
@@ -8,6 +8,27 @@ inputs: { config, pkgs, lib, ... }:
   imports = [
     inputs.noctalia.homeModules.default
   ];
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-termfilechooser
+    ];
+    config.niri = {
+      "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+    };
+  };
+
+  xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+    [filechooser]
+    cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+    env=TERMCMD=${lib.getExe pkgs.kitty}
+    env=PATH="$PATH:/run/current-system/sw/bin"
+    default_dir=$HOME
+    open_mode=suggested
+    save_mode=last
+  '';
 
   programs.firefox = {
     enable = true;

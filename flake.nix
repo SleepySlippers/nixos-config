@@ -29,11 +29,11 @@
     system = "x86_64-linux";
   in
   {
-    nixosConfigurations = {
-      # TODO please change the hostname to your own
-      nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.nixos =
+      nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { 
+        specialArgs = {
+          inherit inputs;
           inherit stable-nixpkgs;
           desktopEnv = "niri";
         };
@@ -47,14 +47,15 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            # TODO replace ryan with your own username
-            home-manager.users.bob = (import ./home.nix  inputs) ;
+            # Makes inputs available to home.nix.
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
 
-            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+            home-manager.users.bob = import ./home.nix;
           }
           ./tlauncher-wrapper/flake_.nix
         ];
       };
-    };
   };
 }
