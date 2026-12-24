@@ -16,7 +16,7 @@
   fileSystems."/" =
     { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
       fsType = "btrfs";
-      options = [ "subvol=@root" "compress=zstd" "noatime" ];
+      options = [ "subvol=@root" "compress=zstd:9" "noatime" ];
     };
 
   boot.initrd.luks.devices."luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7".device = "/dev/disk/by-uuid/afa88327-f61f-4fe8-9a03-bfb426bbdff7";
@@ -24,19 +24,24 @@
   fileSystems."/home" =
     { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
       fsType = "btrfs";
-      options = [ "subvol=@home" "compress=zstd" "noatime" ];
+      options = [ "subvol=@home" "compress=zstd:4" "noatime" ];
     };
 
   fileSystems."/nix" =
     { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
       fsType = "btrfs";
-      options = [ "subvol=@nix" "compress=zstd" "noatime" ];
+      options = [ "subvol=@nix" "compress=zstd:9" "noatime" ];
     };
 
   fileSystems."/data" =
     { device = "/dev/mapper/luks-afa88327-f61f-4fe8-9a03-bfb426bbdff7";
       fsType = "btrfs";
-      options = [ "subvol=@data" "compress=zstd" "noatime" ];
+      options = [ "subvol=@data" "compress=zstd:9" "noatime" ];
+    };
+
+  fileSystems."/run/media/bob/3f2c3f1d-c92a-4fdf-9b78-a819e6392e91" =
+    { device = "/dev/disk/by-uuid/3f2c3f1d-c92a-4fdf-9b78-a819e6392e91";
+      fsType = "ext4";
     };
 
   fileSystems."/boot" =
