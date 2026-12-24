@@ -195,9 +195,7 @@
     };
     settings.yazi = lib.importTOML ./dot-config/yazi/yazi.toml;
     settings.keymap = lib.importTOML ./dot-config/yazi/keymap.toml;
-    # initLua = ''
-    #   require("gvfs"):setup {}
-    # '';
+    initLua = ./dot-config/yazi/init.lua;
   };
   # Install firefox.
   # programs.firefox.enable = true;
@@ -251,6 +249,7 @@
     dysk
     gdu
     zellij
+    zoxide
     exiftool
 
     sshuttle
